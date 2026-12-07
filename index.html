@@ -3,34 +3,238 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
   <title>Aditya Davkhare</title>
   <style>
-    body {
-      margin: 0;
-      background: #fff;
-      color: #171717;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    main {
-      box-sizing: border-box;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      text-align: center;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 4rem);
-      font-weight: 500;
-      letter-spacing: -0.045em;
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #20201f; background: white; font-family: Arial, Helvetica, sans-serif; }
+    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1rem; }
+    article { width: min(100%, 46rem); text-align: center; }
+    canvas { display: block; width: min(100%, 37rem); height: auto; margin: 0 auto 1rem; }
+    h1 { margin: 0; font-size: clamp(2.5rem, 7.3vw, 5.25rem); line-height: 1.04; letter-spacing: -.075em; font-weight: 600; }
+    p { margin: 1rem 0 1.75rem; color: #646461; font-size: clamp(1rem, 2vw, 1.14rem); line-height: 1.5; }
+    button { border: 1px solid #dadad6; border-radius: 100px; background: white; padding: .65rem 1rem; min-height: 44px; color: #52524e; font: 500 .8rem Arial, sans-serif; cursor: pointer; }
+    button:hover { background: #f6f6f4; color: #171716; }
+    button:focus-visible { outline: 2px solid #a64100; outline-offset: 3px; }
+    #symbol { display: inline-block; width: 1.1em; margin-right: .4em; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Aditya Davkhare</h1>
+    <article>
+      <canvas id="scene" width="620" height="330" role="img" aria-label="An orange robotic arm assembles a tiny portfolio page, one component at a time."></canvas>
+      <h1>Aditya Davkhare</h1>
+      <p>My portfolio is under construction.</p>
+      <button id="playback" type="button" hidden><span id="symbol" aria-hidden="true"></span><span id="label"></span></button>
+    </article>
   </main>
+  <script>
+    const canvas = document.querySelector('#scene');
+    const ctx = canvas.getContext('2d');
+    const button = document.querySelector('#playback');
+    const ink = '#322f2a';
+    const orange = '#f48839';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let elapsed = playing ? 2.05 : 9.3;
+    let lastFrame = null;
+    let frame;
+
+    function line(x1, y1, x2, y2, color, width = 1) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    function box(x, y, w, h, radius, color, border) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, radius);
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (border) {
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    function disc(x, y, radius, color) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    // The page strokes also define the toolpath, keeping the pen and ink together.
+    const strokes = [
+      { x: 350, y: 158, length: 72, width: 9, color: ink },
+      { x: 350, y: 180, length: 129, width: 4, color: '#a6a299' },
+      { x: 350, y: 191, length: 103, width: 4, color: '#bfbbb1' },
+      { x: 350, y: 216, length: 37, width: 12, color: orange }
+    ];
+    const park = { x: 291, y: 162 };
+    const duration = 12;
+    const clamp = value => Math.min(1, Math.max(0, value));
+    function ease(value) {
+      const t = clamp(value);
+      return t * t * (3 - 2 * t);
+    }
+
+    function segment(ax, ay, bx, by, thickness) {
+      const length = Math.hypot(bx - ax, by - ay);
+      ctx.save();
+      ctx.translate(ax, ay);
+      ctx.rotate(Math.atan2(by - ay, bx - ax));
+      box(0, -thickness / 2 + 3, length, thickness, thickness / 2, '#b45b27', ink);
+      box(0, -thickness / 2, length, thickness - 4, thickness / 2, orange, ink);
+      line(16, -thickness / 2 + 4, length - 15, -thickness / 2 + 4, '#ffc18a', 2);
+      for (let i = 0; i < 3; i++) {
+        line(22 + i * 6, 2, 24 + i * 6, -2, '#9d4b21', 2);
+      }
+      ctx.restore();
+    }
+
+    function joint(x, y, size) {
+      disc(x, y, size, ink);
+      disc(x, y - 1, size - 3, '#918c7f');
+      disc(x, y - 2, size - 6, '#e8e4da');
+      disc(x, y - 2, 3, ink);
+    }
+
+    function drawArm(x, y) {
+      const baseX = 160, baseY = 264;
+      const wristX = x - 17, wristY = y - 14;
+      const dx = wristX - baseX, dy = wristY - baseY;
+      const distance = Math.hypot(dx, dy);
+      const upper = 167, lower = 169;
+      const shoulder = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1,
+        (upper * upper + distance * distance - lower * lower) / (2 * upper * distance))));
+      const elbowX = baseX + upper * Math.cos(shoulder);
+      const elbowY = baseY + upper * Math.sin(shoulder);
+      // A flexible dark cable runs around the outside of the two painted links.
+      ctx.beginPath();
+      ctx.moveTo(baseX - 13, baseY);
+      ctx.quadraticCurveTo(elbowX - 32, elbowY - 25, elbowX, elbowY - 15);
+      ctx.quadraticCurveTo(elbowX + 24, elbowY - 22, wristX, wristY - 6);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      segment(baseX, baseY, elbowX, elbowY, 24);
+      segment(elbowX, elbowY, wristX, wristY, 18);
+      joint(baseX, baseY, 18);
+      joint(elbowX, elbowY, 15);
+      line(wristX, wristY, x - 4, y - 3, ink, 10);
+      line(x - 6, y - 5, x, y, '#8b8171', 4);
+      joint(wristX, wristY, 9);
+    }
+
+    function draw(time) {
+      const scale = canvas.width / 620;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, 620, 330);
+      const t = time % duration;
+      for (let y = 53; y <= 293; y += 12) {
+        for (let x = 52; x <= 568; x += 12) {
+          const fade = 1 - Math.hypot((x - 310) / 270, (y - 181) / 145);
+          if (fade > 0) disc(x, y, .9, 'rgba(75,71,66,' + fade * .30 + ')');
+        }
+      }
+      const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      shadow.addColorStop(0, 'rgba(74,65,51,.16)');
+      shadow.addColorStop(1, 'rgba(74,65,51,0)');
+      ctx.save();
+      ctx.translate(308, 293);
+      ctx.scale(225, 12);
+      ctx.fillStyle = shadow;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+      line(91, 291, 529, 291, '#bdb9ae');
+
+      // The miniature display sits on its own stand.
+      box(406, 242, 17, 43, 3, '#bcb7ab', ink);
+      box(380, 282, 70, 8, 3, '#dedbd2', ink);
+      box(317, 110, 203, 143, 10, '#878477', ink);
+      box(313, 106, 203, 143, 10, '#fcfbf7', ink);
+      line(314, 130, 515, 130, ink);
+      [orange, '#d3d0c7', '#d3d0c7'].forEach((color, i) => disc(326 + i * 9, 118, 2.5, color));
+      line(473, 118, 501, 118, '#cbc8be', 2);
+
+      let tip = park;
+      let drawing = false;
+      ctx.save();
+      ctx.globalAlpha = 1 - ease((t - 10.7) / 1.0);
+      strokes.forEach((stroke, i) => {
+        const start = .25 + i * 1.9;
+        const local = t - start;
+        const previous = i ? { x: strokes[i-1].x + strokes[i-1].length, y: strokes[i-1].y } : park;
+        const amount = ease((local - .7) / 1.2);
+        if (amount > 0) line(stroke.x, stroke.y, stroke.x + stroke.length * amount, stroke.y, stroke.color, stroke.width);
+        if (local >= 0 && local < 1.9) {
+          const travel = ease(local / .7);
+          drawing = local >= .7;
+          tip = drawing ? { x: stroke.x + stroke.length * amount, y: stroke.y }
+            : { x: previous.x + (stroke.x - previous.x) * travel,
+                y: previous.y + (stroke.y - previous.y) * travel - 12 * Math.sin(travel * Math.PI) };
+        }
+      });
+      ctx.restore();
+      if (t >= 7.85) {
+        const back = ease((t - 7.85) / .95);
+        tip = { x: 387 + (park.x - 387) * back, y: 216 + (park.y - 216) * back };
+      }
+      box(114, 277, 92, 13, 4, '#514e46', ink);
+      box(128, 261, 64, 18, 6, orange, ink);
+      drawArm(tip.x, tip.y);
+      if (drawing) {
+        disc(tip.x, tip.y, 3, '#ffbb72');
+        for (let i = 0; i < 3; i++) {
+          const pulse = (t * 3 + i / 3) % 1;
+          const angle = -.9 + i * .7;
+          const r = 4 + pulse * 8;
+          line(tip.x + Math.cos(angle) * r, tip.y + Math.sin(angle) * r,
+               tip.x + Math.cos(angle) * (r + 2), tip.y + Math.sin(angle) * (r + 2),
+               'rgba(202,101,29,' + (1 - pulse) + ')', 1.4);
+        }
+      }
+    }
+
+    function tick(now) {
+      if (lastFrame !== null) elapsed += Math.min((now - lastFrame) / 1000, .1);
+      lastFrame = now;
+      draw(elapsed);
+      frame = requestAnimationFrame(tick);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      lastFrame = null;
+      document.querySelector('#label').textContent = playing ? 'Pause animation' : 'Play animation';
+      document.querySelector('#symbol').textContent = playing ? 'Ⅱ' : '▶';
+      draw(elapsed);
+      if (playing && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    function resize() {
+      const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 3));
+      canvas.width = width;
+      canvas.height = Math.round(width * 330 / 620);
+      draw(elapsed);
+    }
+    button.addEventListener('click', () => { playing = !playing; refresh(); });
+    reducedMotion.addEventListener('change', () => {
+      playing = !reducedMotion.matches;
+      if (!playing) elapsed = 9.3;
+      refresh();
+    });
+    document.addEventListener('visibilitychange', refresh);
+    if (ctx) {
+      button.hidden = false;
+      new ResizeObserver(resize).observe(canvas);
+      resize();
+      refresh();
+    }
+  </script>
 </body>
 </html>

@@ -46,12 +46,6 @@ if(Lab) (() => {
    const a=poses[i-1],b=poses[i],f=smooth((t-a[0])/(b[0]-a[0]));
    return a.slice(1).map((v,k)=>mix(v,b[k+1],f));
  }
- const chapters=[
- [0,'A little torque. A little optimism.'],[11,'Two loose leads. How hard could it be?'],
- [18,'Ow. Okay. Take it slowly.'],[27,'Back to work. That bearing still needs seating.'],
- [40,'One more try. Steady hands.'],[52,'Well. That was louder.'],
- [59,'A quick wipe. A deep breath.'],[69,'Pick up the pieces. Give it another go.'],[78,'A little torque. A little optimism.']];
- const line=document.querySelector('#line');
  // A deformable tube with preallocated vertices for each heavy, hanging lead.
  function flexCable(anchor,color,i){
    const rings=25,sides=8,geo=new T.BufferGeometry(),positions=new Float32Array(rings*sides*3);
@@ -96,7 +90,7 @@ if(Lab) (() => {
  const phaseScale=Math.round(phases.at(-1)/TAU)*TAU/phases.at(-1);
  let reading='24.0';
  function setMeter(value){if(value===reading)return;reading=value;const tex=shop.digits.material.map,c=tex.image,g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.font='bold 103px monospace';g.textBaseline='middle';g.textAlign='center';g.fillStyle='#243129';g.fillText(value,320,85,590);tex.needsUpdate=true;}
- let test=0,zoomTarget=0,zoom=0,yaw=0,pitch=0,yawTarget=0,pitchTarget=0;
+ let test=0,yaw=0,pitch=0,yawTarget=0,pitchTarget=0;
  const hand=[V(),V()],temp=V(),fore=V(),after=V();
  function effects(t){
    const big=t>=52,age=t-(big?52:18),max=big?1.7:.91;
@@ -166,15 +160,12 @@ if(Lab) (() => {
      cover.rotation.set(mix(-1.13*f,0,g),.16*Math.sin(f*Math.PI),mix(f*TAU,TAU,g));
    }else{cover.position.set(-.71,1.88,.72);cover.rotation.set(0,0,0);}
    effects(t);
-   let caption=chapters[0][1];for(const [start,msg] of chapters)if(t>=start)caption=msg;
-   if(test>.02)caption=speed(t)<.3?'Meter reads zero. The motor needs a repair.':'Meter check: the drive is getting power.';
-   if(line.textContent!==caption)line.textContent=caption;
    const width=stage.clientWidth,height=stage.clientHeight,aspect=width/height;
-   const focus=zoom+(1-zoom)*.52*(envelope(t,13,16,19,22)+envelope(t,47,50,53.4,56));
+   const focus=.52*(envelope(t,13,16,19,22)+envelope(t,47,50,53.4,56));
    const portrait=clamp((1.25-aspect)/.5);
    const closeShot=envelope(t,13,16,19,22)+envelope(t,47,50,53.4,56);
    const recovery=envelope(t,58,61,66.4,69);
-   const push=portrait*(closeShot*.97+recovery*.76)*(1-zoom);
+   const push=portrait*(closeShot*.97+recovery*.76);
    const aim=V(mix(-.12,.46,focus)+push*(recovery>0?1.95:.35),mix(1.68,2.03,focus)+push*.16,mix(.06,.83,focus)+push*.16);
    const angle=.22+yaw,elev=.32+pitch;
    camera.position.copy(aim).add(V(Math.sin(angle)*Math.cos(elev),Math.sin(elev),Math.cos(angle)*Math.cos(elev)).multiplyScalar(16));
@@ -189,16 +180,13 @@ if(Lab) (() => {
    if(!reduced.matches)time=(time+dt)%duration;
    test=Math.max(0,test-dt*.37);
    const damping=reduced.matches?1:1-Math.exp(-dt*9);
-   zoom=mix(zoom,zoomTarget,damping);yaw=mix(yaw,yawTarget,damping);pitch=mix(pitch,pitchTarget,damping);
+   yaw=mix(yaw,yawTarget,damping);pitch=mix(pitch,pitchTarget,damping);
    draw(reduced.matches?15:time);
    if(!document.hidden&&(!reduced.matches||test>0))raf=requestAnimationFrame(frame);
  }
  function wake(){cancelAnimationFrame(raf);last=null;if(!document.hidden)raf=requestAnimationFrame(frame);}
  function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(stage.clientWidth,stage.clientHeight,false);wake();}
  function meterTest(){test=1;wake();}
- const controls=document.querySelector('.controls');
- document.querySelector('#meter').addEventListener('click',meterTest);
- document.querySelector('#inspect').addEventListener('click',e=>{zoomTarget=1-zoomTarget;e.currentTarget.setAttribute('aria-pressed',String(!!zoomTarget));e.currentTarget.textContent=zoomTarget?'Wide view':'Closer look';wake();});
  let drag=null;
  stage.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:yawTarget,pitch:pitchTarget};stage.setPointerCapture(e.pointerId);});
  stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
@@ -210,7 +198,7 @@ if(Lab) (() => {
  }drag=null;});
  stage.addEventListener('pointercancel',()=>{drag=null;});
  document.addEventListener('visibilitychange',wake);reduced.addEventListener('change',wake);
- renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);stage.classList.remove('ready');controls.hidden=true;});
- renderer.domElement.addEventListener('webglcontextrestored',()=>{stage.classList.add('ready');controls.hidden=false;wake();});
- new ResizeObserver(resize).observe(stage);resize();draw(0);stage.classList.add('ready');controls.hidden=false;
+ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(raf);stage.classList.remove('ready');});
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{stage.classList.add('ready');wake();});
+ new ResizeObserver(resize).observe(stage);resize();draw(0);stage.classList.add('ready');
 })();

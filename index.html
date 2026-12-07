@@ -3,238 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>Aditya Davkhare</title>
+  <meta name="theme-color" content="#fff">
+  <title>Electric Drive</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; color: #20201f; background: white; font-family: Arial, Helvetica, sans-serif; }
-    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1rem; }
-    article { width: min(100%, 46rem); text-align: center; }
-    canvas { display: block; width: min(100%, 37rem); height: auto; margin: 0 auto 1rem; }
-    h1 { margin: 0; font-size: clamp(2.5rem, 7.3vw, 5.25rem); line-height: 1.04; letter-spacing: -.075em; font-weight: 600; }
-    p { margin: 1rem 0 1.75rem; color: #646461; font-size: clamp(1rem, 2vw, 1.14rem); line-height: 1.5; }
-    button { border: 1px solid #dadad6; border-radius: 100px; background: white; padding: .65rem 1rem; min-height: 44px; color: #52524e; font: 500 .8rem Arial, sans-serif; cursor: pointer; }
-    button:hover { background: #f6f6f4; color: #171716; }
-    button:focus-visible { outline: 2px solid #a64100; outline-offset: 3px; }
-    #symbol { display: inline-block; width: 1.1em; margin-right: .4em; }
+    body { margin: 0; background: #fff; }
+    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1rem; }
+    svg { display: block; width: min(92vw, 56rem, 180svh); max-width: 100%; height: auto; overflow: visible; }
+    .internals { animation: expose 10s ease-in-out infinite; }
+    .flow { stroke-dasharray: 7 33; animation: current 1.15s linear infinite; }
+    .rim { animation: turn 4s linear infinite; }
+    .rotor { animation: turn 2s linear infinite; }
+    .road { animation: glide 2s linear infinite; }
+    @keyframes expose { 0%, 48%, 100% { opacity: 1; } 66%, 81% { opacity: 0; } }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes current { to { stroke-dashoffset: -40; } }
+    @keyframes glide { to { transform: translateX(-100px); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <article>
-      <canvas id="scene" width="620" height="330" role="img" aria-label="An orange robotic arm assembles a tiny portfolio page, one component at a time."></canvas>
-      <h1>Aditya Davkhare</h1>
-      <p>My portfolio is under construction.</p>
-      <button id="playback" type="button" hidden><span id="symbol" aria-hidden="true"></span><span id="label"></span></button>
-    </article>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 45 880 302" role="img" aria-labelledby="car-title car-description">
+      <title id="car-title">Electric drive</title>
+      <desc id="car-description">A pearl-silver electric coupe in profile. Its body turns transparent to reveal amber battery cells and a pulse of current flowing to the front drive motor as the wheels turn.</desc>
+      <defs>
+        <linearGradient id="paint" x2=".12" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#a5abad"/><stop offset=".14" stop-color="#f8f9f8"/>
+          <stop offset=".48" stop-color="#e6e9e8"/><stop offset=".57" stop-color="#c7cdce"/>
+          <stop offset=".77" stop-color="#f2f3f2"/><stop offset=".92" stop-color="#bec3c2"/><stop offset="1" stop-color="#777f80"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".65">
+          <stop stop-color="#253035"/><stop offset=".25" stop-color="#4b5b61"/><stop offset=".47" stop-color="#92a1a4"/>
+          <stop offset=".49" stop-color="#7b8a8e"/><stop offset=".77" stop-color="#465459"/><stop offset="1" stop-color="#273136"/>
+        </linearGradient>
+        <radialGradient id="rubber">
+          <stop offset=".68" stop-color="#202427"/><stop offset=".76" stop-color="#383d3e"/>
+          <stop offset=".92" stop-color="#222527"/><stop offset="1" stop-color="#34383a"/>
+        </radialGradient>
+        <linearGradient id="alloy" x2="1" y2="1">
+          <stop stop-color="#fff"/><stop offset=".42" stop-color="#d1d7d6"/><stop offset=".52" stop-color="#9ca2a3"/><stop offset="1" stop-color="#596162"/>
+        </linearGradient>
+        <linearGradient id="copper" x2="0" y2="1">
+          <stop stop-color="#ffd59b"/><stop offset=".27" stop-color="#f4ad60"/><stop offset="1" stop-color="#c2662c"/>
+        </linearGradient>
+        <radialGradient id="shade">
+          <stop stop-color="#364042" stop-opacity=".23"/><stop offset=".65" stop-color="#546061" stop-opacity=".12"/><stop offset="1" stop-color="#747b7c" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="road-fade">
+          <stop stop-color="white" stop-opacity="0"/><stop offset=".23" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="road-window"><rect x="42" y="280" width="800" height="12" fill="url(#road-fade)"/></mask>
+        <path id="body" d="M65 224 Q57 212 65 185 L71 169 Q75 161 95 158 L153 149 Q192 143 221 125 C268 96 309 78 371 77 C462 73 499 88 565 131 C583 141 607 142 638 144 C708 148 767 159 793 176 Q809 188 811 212 L808 230 Q806 238 789 241 L732 245 Q726 242 725 230 C722 194 702 176 671 176 C636 176 614 199 612 234 L610 248 L268 248 L265 231 C262 198 242 178 210 178 C178 178 154 201 153 233 L150 242 L86 239 Q70 237 65 224Z"/>
+        <clipPath id="silhouette"><use href="#body"/></clipPath>
+        <path id="spoke" d="M-4 -5 L-10 -32 Q-5 -36 2 -35 L7 -13 L3 -4Z" fill="url(#alloy)" stroke="#545b5e" stroke-width=".65"/>
+        <g id="blade-set"><use href="#spoke"/><use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
+        <g id="wheel-back">
+          <circle r="51" fill="url(#rubber)"/><circle r="44.8" fill="none" stroke="#525759" stroke-width=".8"/>
+          <circle r="38" fill="#22292c" stroke="#b5babb" stroke-width="2.2"/>
+          <circle r="27" fill="#626b6d" stroke="#444b4e"/><circle r="23" fill="none" stroke="#989e9b" stroke-width=".85" stroke-dasharray="1 4"/>
+          <path d="M20 -21 Q30 -17 30 -7 L24 0 L18 -5Z" fill="#da8b48"/>
+        </g>
+        <g id="hub"><circle r="8" fill="#515a5d" stroke="#aeb4b4"/><circle r="3" fill="#ced2d1"/></g>
+        <pattern id="cells" x="300" y="211" width="14" height="24" patternUnits="userSpaceOnUse">
+          <rect x=".7" y="1" width="12" height="21" rx="1.8" fill="url(#copper)"/>
+          <path d="M3 5 H10 M3 18 H10" stroke="#844a28" opacity=".55" stroke-width=".8"/>
+          <path d="M3 3 H10" stroke="#ffdeb1"/>
+        </pattern>
+        <path id="conduit" d="M501 221 H523 Q529 221 532 215 L543 195 Q546 190 553 190 H570"/>
+      </defs>
+      <ellipse cx="439" cy="281" rx="377" ry="11" fill="url(#shade)"/>
+      <g mask="url(#road-window)" fill="none" stroke="#b7bebd" stroke-width="1">
+        <path class="road" d="M0 284 H1040" stroke-dasharray="29 6 2 63"/>
+      </g>
+      <g transform="translate(210 231)"><use href="#wheel-back"/><g class="rim"><use href="#blade-set"/></g><use href="#hub"/></g>
+      <g transform="translate(671 231)"><use href="#wheel-back"/><g class="rim"><use href="#blade-set"/></g><use href="#hub"/></g>
+      <use href="#body" fill="url(#paint)" stroke="#60696b" stroke-width="1.7" stroke-linejoin="round"/>
+      <g clip-path="url(#silhouette)">
+        <path d="M56 183 C192 151 251 162 344 167 C477 175 584 144 690 154 Q754 162 794 177" fill="none" stroke="#fbfcfa" stroke-width="3"/>
+        <path d="M73 229 Q97 222 152 224 M263 236 Q421 244 617 220 M725 225 L816 213 L815 242 L65 252Z" fill="#535d60" opacity=".72"/>
+        <path d="M275 237 Q440 239 595 224" fill="none" stroke="#fafafa" stroke-width="1.5"/>
+        <path d="M323 145 Q308 168 310 196 Q311 212 318 221 Q405 228 508 215 Q529 192 531 148" fill="none" stroke="#858f90" stroke-width="1"/>
+        <path d="M322 161 L343 160" stroke="#677174" stroke-width="3" stroke-linecap="round"/>
+        <path d="M63 168 L132 159 L114 166 L64 176Z" fill="#673f36"/>
+        <path d="M68 170 L122 162" fill="none" stroke="#e68462" stroke-width="2"/>
+        <path d="M731 162 Q770 164 797 181 L773 181 Q751 173 731 162Z" fill="#47565b"/>
+        <path d="M747 167 L785 177" fill="none" stroke="#f9fdfb" stroke-width="2.5"/>
+        <path d="M776 212 L812 204 L809 216 L774 222Z" fill="#414b4d"/>
+      </g>
+      <path d="M204 145 C254 114 303 86 368 84 C451 80 489 95 550 137 Q554 141 547 142 L210 148 Q198 148 204 145Z" fill="url(#glass)" stroke="#485255" stroke-width="2"/>
+      <path d="M300 103 L288 146 L280 146 L291 107Z M372 84 L366 145 L355 145 L363 85Z" fill="#374247"/>
+      <path d="M214 146 L544 140" fill="none" stroke="#dce1df" stroke-width="1.8"/>
+      <path d="M511 146 L518 134 Q521 131 532 132 L539 136 Q540 141 534 142 L524 143 L521 148Z" fill="url(#paint)" stroke="#677274" stroke-width="1.2"/>
+      <g class="internals">
+        <path d="M285 206 Q287 201 298 201 H506 Q517 201 521 194 L530 181 Q534 174 545 174 H582 Q603 174 608 189 Q612 203 600 221 L589 232 Q584 237 575 237 H299 Q286 237 285 230Z" fill="#464f51" stroke="#aeb7b5" stroke-width="1.3"/>
+        <path d="M291 209 H506 M297 233 H517" fill="none" stroke="#87908e" stroke-width=".9"/>
+        <rect x="296" y="208" width="210" height="25" rx="4" fill="#232c30" stroke="#9ca49f"/>
+        <rect x="300" y="211" width="197" height="21" rx="2" fill="url(#cells)"/>
+        <use href="#conduit" fill="none" stroke="#242c2e" stroke-width="8"/>
+        <use href="#conduit" fill="none" stroke="#d58242" stroke-width="4"/>
+        <use href="#conduit" class="flow" fill="none" stroke="#ffe5ab" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M593 205 L624 222 L661 231" fill="none" stroke="#6d7677" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M594 203 L624 220 L660 229" fill="none" stroke="#cad0cc" stroke-width="1.2"/>
+        <g transform="translate(579 196)">
+          <circle r="20" fill="#303a3d" stroke="#b0bab7" stroke-width="1.5"/>
+          <circle r="14.5" fill="none" stroke="#e8a35f" stroke-width="5" stroke-dasharray="5.2 2.4"/>
+          <g class="rotor"><circle r="9" fill="#a9b3af"/><path d="M-6 -3 L0 -7 L6 -3 L5 4 L0 7 L-6 3Z" fill="#596669"/><path d="M0 -7 V0 L5 4" fill="none" stroke="#dbe0da"/></g>
+        </g>
+      </g>
+    </svg>
   </main>
-  <script>
-    const canvas = document.querySelector('#scene');
-    const ctx = canvas.getContext('2d');
-    const button = document.querySelector('#playback');
-    const ink = '#322f2a';
-    const orange = '#f48839';
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let playing = !reducedMotion.matches;
-    let elapsed = playing ? 2.05 : 9.3;
-    let lastFrame = null;
-    let frame;
-
-    function line(x1, y1, x2, y2, color, width = 1) {
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-    }
-
-    function box(x, y, w, h, radius, color, border) {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, radius);
-      ctx.fillStyle = color;
-      ctx.fill();
-      if (border) {
-        ctx.strokeStyle = border;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    }
-
-    function disc(x, y, radius, color) {
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, 2 * Math.PI);
-      ctx.fillStyle = color;
-      ctx.fill();
-    }
-
-    // The page strokes also define the toolpath, keeping the pen and ink together.
-    const strokes = [
-      { x: 350, y: 158, length: 72, width: 9, color: ink },
-      { x: 350, y: 180, length: 129, width: 4, color: '#a6a299' },
-      { x: 350, y: 191, length: 103, width: 4, color: '#bfbbb1' },
-      { x: 350, y: 216, length: 37, width: 12, color: orange }
-    ];
-    const park = { x: 291, y: 162 };
-    const duration = 12;
-    const clamp = value => Math.min(1, Math.max(0, value));
-    function ease(value) {
-      const t = clamp(value);
-      return t * t * (3 - 2 * t);
-    }
-
-    function segment(ax, ay, bx, by, thickness) {
-      const length = Math.hypot(bx - ax, by - ay);
-      ctx.save();
-      ctx.translate(ax, ay);
-      ctx.rotate(Math.atan2(by - ay, bx - ax));
-      box(0, -thickness / 2 + 3, length, thickness, thickness / 2, '#b45b27', ink);
-      box(0, -thickness / 2, length, thickness - 4, thickness / 2, orange, ink);
-      line(16, -thickness / 2 + 4, length - 15, -thickness / 2 + 4, '#ffc18a', 2);
-      for (let i = 0; i < 3; i++) {
-        line(22 + i * 6, 2, 24 + i * 6, -2, '#9d4b21', 2);
-      }
-      ctx.restore();
-    }
-
-    function joint(x, y, size) {
-      disc(x, y, size, ink);
-      disc(x, y - 1, size - 3, '#918c7f');
-      disc(x, y - 2, size - 6, '#e8e4da');
-      disc(x, y - 2, 3, ink);
-    }
-
-    function drawArm(x, y) {
-      const baseX = 160, baseY = 264;
-      const wristX = x - 17, wristY = y - 14;
-      const dx = wristX - baseX, dy = wristY - baseY;
-      const distance = Math.hypot(dx, dy);
-      const upper = 167, lower = 169;
-      const shoulder = Math.atan2(dy, dx) - Math.acos(Math.max(-1, Math.min(1,
-        (upper * upper + distance * distance - lower * lower) / (2 * upper * distance))));
-      const elbowX = baseX + upper * Math.cos(shoulder);
-      const elbowY = baseY + upper * Math.sin(shoulder);
-      // A flexible dark cable runs around the outside of the two painted links.
-      ctx.beginPath();
-      ctx.moveTo(baseX - 13, baseY);
-      ctx.quadraticCurveTo(elbowX - 32, elbowY - 25, elbowX, elbowY - 15);
-      ctx.quadraticCurveTo(elbowX + 24, elbowY - 22, wristX, wristY - 6);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      segment(baseX, baseY, elbowX, elbowY, 24);
-      segment(elbowX, elbowY, wristX, wristY, 18);
-      joint(baseX, baseY, 18);
-      joint(elbowX, elbowY, 15);
-      line(wristX, wristY, x - 4, y - 3, ink, 10);
-      line(x - 6, y - 5, x, y, '#8b8171', 4);
-      joint(wristX, wristY, 9);
-    }
-
-    function draw(time) {
-      const scale = canvas.width / 620;
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.clearRect(0, 0, 620, 330);
-      const t = time % duration;
-      for (let y = 53; y <= 293; y += 12) {
-        for (let x = 52; x <= 568; x += 12) {
-          const fade = 1 - Math.hypot((x - 310) / 270, (y - 181) / 145);
-          if (fade > 0) disc(x, y, .9, 'rgba(75,71,66,' + fade * .30 + ')');
-        }
-      }
-      const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-      shadow.addColorStop(0, 'rgba(74,65,51,.16)');
-      shadow.addColorStop(1, 'rgba(74,65,51,0)');
-      ctx.save();
-      ctx.translate(308, 293);
-      ctx.scale(225, 12);
-      ctx.fillStyle = shadow;
-      ctx.fillRect(-1, -1, 2, 2);
-      ctx.restore();
-      line(91, 291, 529, 291, '#bdb9ae');
-
-      // The miniature display sits on its own stand.
-      box(406, 242, 17, 43, 3, '#bcb7ab', ink);
-      box(380, 282, 70, 8, 3, '#dedbd2', ink);
-      box(317, 110, 203, 143, 10, '#878477', ink);
-      box(313, 106, 203, 143, 10, '#fcfbf7', ink);
-      line(314, 130, 515, 130, ink);
-      [orange, '#d3d0c7', '#d3d0c7'].forEach((color, i) => disc(326 + i * 9, 118, 2.5, color));
-      line(473, 118, 501, 118, '#cbc8be', 2);
-
-      let tip = park;
-      let drawing = false;
-      ctx.save();
-      ctx.globalAlpha = 1 - ease((t - 10.7) / 1.0);
-      strokes.forEach((stroke, i) => {
-        const start = .25 + i * 1.9;
-        const local = t - start;
-        const previous = i ? { x: strokes[i-1].x + strokes[i-1].length, y: strokes[i-1].y } : park;
-        const amount = ease((local - .7) / 1.2);
-        if (amount > 0) line(stroke.x, stroke.y, stroke.x + stroke.length * amount, stroke.y, stroke.color, stroke.width);
-        if (local >= 0 && local < 1.9) {
-          const travel = ease(local / .7);
-          drawing = local >= .7;
-          tip = drawing ? { x: stroke.x + stroke.length * amount, y: stroke.y }
-            : { x: previous.x + (stroke.x - previous.x) * travel,
-                y: previous.y + (stroke.y - previous.y) * travel - 12 * Math.sin(travel * Math.PI) };
-        }
-      });
-      ctx.restore();
-      if (t >= 7.85) {
-        const back = ease((t - 7.85) / .95);
-        tip = { x: 387 + (park.x - 387) * back, y: 216 + (park.y - 216) * back };
-      }
-      box(114, 277, 92, 13, 4, '#514e46', ink);
-      box(128, 261, 64, 18, 6, orange, ink);
-      drawArm(tip.x, tip.y);
-      if (drawing) {
-        disc(tip.x, tip.y, 3, '#ffbb72');
-        for (let i = 0; i < 3; i++) {
-          const pulse = (t * 3 + i / 3) % 1;
-          const angle = -.9 + i * .7;
-          const r = 4 + pulse * 8;
-          line(tip.x + Math.cos(angle) * r, tip.y + Math.sin(angle) * r,
-               tip.x + Math.cos(angle) * (r + 2), tip.y + Math.sin(angle) * (r + 2),
-               'rgba(202,101,29,' + (1 - pulse) + ')', 1.4);
-        }
-      }
-    }
-
-    function tick(now) {
-      if (lastFrame !== null) elapsed += Math.min((now - lastFrame) / 1000, .1);
-      lastFrame = now;
-      draw(elapsed);
-      frame = requestAnimationFrame(tick);
-    }
-    function refresh() {
-      cancelAnimationFrame(frame);
-      lastFrame = null;
-      document.querySelector('#label').textContent = playing ? 'Pause animation' : 'Play animation';
-      document.querySelector('#symbol').textContent = playing ? 'Ⅱ' : '▶';
-      draw(elapsed);
-      if (playing && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-    function resize() {
-      const width = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 3));
-      canvas.width = width;
-      canvas.height = Math.round(width * 330 / 620);
-      draw(elapsed);
-    }
-    button.addEventListener('click', () => { playing = !playing; refresh(); });
-    reducedMotion.addEventListener('change', () => {
-      playing = !reducedMotion.matches;
-      if (!playing) elapsed = 9.3;
-      refresh();
-    });
-    document.addEventListener('visibilitychange', refresh);
-    if (ctx) {
-      button.hidden = false;
-      new ResizeObserver(resize).observe(canvas);
-      resize();
-      refresh();
-    }
-  </script>
 </body>
 </html>

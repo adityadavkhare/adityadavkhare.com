@@ -3,117 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff">
-  <title>Electric Drive</title>
+  <meta name="theme-color" content="#ffffff">
+  <title>Aditya’s workshop</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; }
-    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1rem; }
-    svg { display: block; width: min(92vw, 56rem, 180svh); max-width: 100%; height: auto; overflow: visible; }
-    .internals { animation: expose 10s ease-in-out infinite; }
-    .flow { stroke-dasharray: 7 33; animation: current 1.15s linear infinite; }
-    .rim { animation: turn 4s linear infinite; }
-    .rotor { animation: turn 2s linear infinite; }
-    .road { animation: glide 2s linear infinite; }
-    @keyframes expose { 0%, 48%, 100% { opacity: 1; } 66%, 81% { opacity: 0; } }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    @keyframes current { to { stroke-dashoffset: -40; } }
-    @keyframes glide { to { transform: translateX(-100px); } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; }
-    }
+    body { margin: 0; background: #fff; color: #555f60; }
+    main { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 20px 4px; }
+    figure { margin: 0; width: min(100%, 68rem, 190svh); text-align: center; }
+    svg { display: block; width: 100%; height: auto; overflow: visible; }
+    figcaption { margin: clamp(1.7rem, 4vw, 3rem) .5rem 0; font: 400 clamp(.86rem, 1.3vw, 1rem)/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.035em; }
   </style>
 </head>
 <body>
-  <main>
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 45 880 302" role="img" aria-labelledby="car-title car-description">
-      <title id="car-title">Electric drive</title>
-      <desc id="car-description">A pearl-silver electric coupe in profile. Its body turns transparent to reveal amber battery cells and a pulse of current flowing to the front drive motor as the wheels turn.</desc>
-      <defs>
-        <linearGradient id="paint" x2=".12" y2="1" gradientUnits="objectBoundingBox">
-          <stop stop-color="#a5abad"/><stop offset=".14" stop-color="#f8f9f8"/>
-          <stop offset=".48" stop-color="#e6e9e8"/><stop offset=".57" stop-color="#c7cdce"/>
-          <stop offset=".77" stop-color="#f2f3f2"/><stop offset=".92" stop-color="#bec3c2"/><stop offset="1" stop-color="#777f80"/>
-        </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2=".65">
-          <stop stop-color="#253035"/><stop offset=".25" stop-color="#4b5b61"/><stop offset=".47" stop-color="#92a1a4"/>
-          <stop offset=".49" stop-color="#7b8a8e"/><stop offset=".77" stop-color="#465459"/><stop offset="1" stop-color="#273136"/>
-        </linearGradient>
-        <radialGradient id="rubber">
-          <stop offset=".68" stop-color="#202427"/><stop offset=".76" stop-color="#383d3e"/>
-          <stop offset=".92" stop-color="#222527"/><stop offset="1" stop-color="#34383a"/>
-        </radialGradient>
-        <linearGradient id="alloy" x2="1" y2="1">
-          <stop stop-color="#fff"/><stop offset=".42" stop-color="#d1d7d6"/><stop offset=".52" stop-color="#9ca2a3"/><stop offset="1" stop-color="#596162"/>
-        </linearGradient>
-        <linearGradient id="copper" x2="0" y2="1">
-          <stop stop-color="#ffd59b"/><stop offset=".27" stop-color="#f4ad60"/><stop offset="1" stop-color="#c2662c"/>
-        </linearGradient>
-        <radialGradient id="shade">
-          <stop stop-color="#364042" stop-opacity=".23"/><stop offset=".65" stop-color="#546061" stop-opacity=".12"/><stop offset="1" stop-color="#747b7c" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="road-fade">
-          <stop stop-color="white" stop-opacity="0"/><stop offset=".23" stop-color="white"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="road-window"><rect x="42" y="280" width="800" height="12" fill="url(#road-fade)"/></mask>
-        <path id="body" d="M65 224 Q57 212 65 185 L71 169 Q75 161 95 158 L153 149 Q192 143 221 125 C268 96 309 78 371 77 C462 73 499 88 565 131 C583 141 607 142 638 144 C708 148 767 159 793 176 Q809 188 811 212 L808 230 Q806 238 789 241 L732 245 Q726 242 725 230 C722 194 702 176 671 176 C636 176 614 199 612 234 L610 248 L268 248 L265 231 C262 198 242 178 210 178 C178 178 154 201 153 233 L150 242 L86 239 Q70 237 65 224Z"/>
-        <clipPath id="silhouette"><use href="#body"/></clipPath>
-        <path id="spoke" d="M-4 -5 L-10 -32 Q-5 -36 2 -35 L7 -13 L3 -4Z" fill="url(#alloy)" stroke="#545b5e" stroke-width=".65"/>
-        <g id="blade-set"><use href="#spoke"/><use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
-        <g id="wheel-back">
-          <circle r="51" fill="url(#rubber)"/><circle r="44.8" fill="none" stroke="#525759" stroke-width=".8"/>
-          <circle r="38" fill="#22292c" stroke="#b5babb" stroke-width="2.2"/>
-          <circle r="27" fill="#626b6d" stroke="#444b4e"/><circle r="23" fill="none" stroke="#989e9b" stroke-width=".85" stroke-dasharray="1 4"/>
-          <path d="M20 -21 Q30 -17 30 -7 L24 0 L18 -5Z" fill="#da8b48"/>
+<main>
+ <figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 100 850 297" role="img" aria-labelledby="storyTitle storyDesc">
+    <title id="storyTitle">The persistent mechanic</title>
+    <desc id="storyDesc">A small robot repairs an electric car. A spark singes its helmet. It resumes work, tries the wires again, and a larger burst knocks it back and dislodges a panel. It wipes off the soot, refits the panel and starts again.</desc>
+    <defs>
+      <linearGradient id="pearl" x1=".2" y1="0" x2=".5" y2="1">
+        <stop stop-color="#fcfefc"/><stop offset=".39" stop-color="#e6edeb"/><stop offset=".55" stop-color="#bac9c8"/><stop offset=".74" stop-color="#ecf0ea"/><stop offset="1" stop-color="#9eaeae"/>
+      </linearGradient>
+      <linearGradient id="shell" x1=".2" y1="0" x2=".9" y2=".92">
+        <stop stop-color="#fff"/><stop offset=".42" stop-color="#f2f5ef"/><stop offset=".74" stop-color="#ced9d5"/><stop offset="1" stop-color="#91a3a2"/>
+      </linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2=".92" y2="1">
+        <stop stop-color="#22373c"/><stop offset=".38" stop-color="#729498"/><stop offset=".53" stop-color="#b1c5c4"/><stop offset=".54" stop-color="#849da0"/><stop offset="1" stop-color="#253f45"/>
+      </linearGradient>
+      <linearGradient id="face" x2=".7" y2="1"><stop stop-color="#476168"/><stop offset=".42" stop-color="#213b41"/><stop offset="1" stop-color="#0c2229"/></linearGradient>
+      <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#b3c4c2"/><stop offset=".5" stop-color="#eef2e9"/><stop offset="1" stop-color="#768989"/></linearGradient>
+      <linearGradient id="rim" x2=".85" y2="1"><stop stop-color="#fafcf4"/><stop offset=".5" stop-color="#b4c6c4"/><stop offset=".51" stop-color="#849695"/><stop offset="1" stop-color="#d5ded7"/></linearGradient>
+      <linearGradient id="amber" x2="0" y2="1"><stop stop-color="#ffe1a2"/><stop offset="1" stop-color="#d48645"/></linearGradient>
+      <radialGradient id="shadow"><stop stop-color="#1e3737" stop-opacity=".24"/><stop offset="1" stop-color="#436062" stop-opacity="0"/></radialGradient>
+      <radialGradient id="flare"><stop stop-color="#fff9cf"/><stop offset=".22" stop-color="#ffcf87" stop-opacity=".85"/><stop offset="1" stop-color="#ffb36c" stop-opacity="0"/></radialGradient>
+      <pattern id="pack" width="13" height="17" patternUnits="userSpaceOnUse"><rect width="11" height="14" y="1" rx="2" fill="url(#amber)"/><path d="M3 4 H9" stroke="#fff0bd"/></pattern>
+      <path id="fin" d="M-4 -4 L-13 -25 Q-6 -30 1 -29 L8 -12 L5 -5Z" fill="url(#rim)"/>
+      <g id="wheel">
+        <circle r="37" fill="#293538" stroke="#172b2f" stroke-width="1.6"/><circle r="33" fill="none" stroke="#4d5b5d"/>
+        <circle r="29.5" fill="#35474a" stroke="#b4c1ba" stroke-width="1.6"/>
+        <circle r="21" fill="#6c7d7e"/><circle r="17" fill="none" stroke="#c3cdc7" stroke-dasharray="1 4"/>
+        <use href="#fin"/><use href="#fin" transform="rotate(72)"/><use href="#fin" transform="rotate(144)"/><use href="#fin" transform="rotate(216)"/><use href="#fin" transform="rotate(288)"/>
+        <circle r="7.5" fill="#34474c" stroke="#c7d4ce"/><circle r="3" fill="#9bafad"/>
+      </g>
+      <g id="grip">
+        <rect x="-7" y="-7" width="14" height="14" rx="4" fill="url(#metal)" stroke="#495d60" stroke-width="1.6"/>
+        <path d="M-3 -5 l-7 -2 -4 4 M-3 5 l-7 2 -4 -4" fill="none" stroke="#394e50" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="2" cy="0" r="2" fill="#f4ba71"/>
+      </g>
+    </defs>
+    <!-- A low service lift holds the chassis at the mechanic's working height. -->
+    <ellipse cx="363" cy="353" rx="296" ry="12" fill="url(#shadow)"/>
+    <g stroke-linejoin="round">
+      <path d="M143 339 H540 L567 348 L551 353 H139 L123 348Z" fill="#c3cfca" stroke="#889b99"/>
+      <path d="M143 338 H540 L563 346 H126Z" fill="#e9eeea"/>
+      <path d="M282 341 L376 303 M429 340 L340 303" fill="none" stroke="#475b5d" stroke-width="10"/>
+      <path d="M282 339 L376 301 M429 338 L340 301" fill="none" stroke="url(#metal)" stroke-width="5"/>
+      <circle cx="356" cy="314" r="4" fill="#465c60"/>
+      <path d="M232 300 H466 L473 307 L460 311 H237 L223 306Z" fill="#667b7c"/>
+      <path d="M129 344 H199" fill="none" stroke="#e3b678" stroke-width="2"/>
+    </g>
+    <g id="vehicle">
+      <use href="#wheel" transform="translate(186 285)"/><use href="#wheel" transform="translate(505 285)"/>
+      <path d="M81 267 Q79 252 88 236 L99 226 L157 217 Q192 210 229 187 C278 155 320 145 368 149 Q414 151 463 190 L485 202 Q537 204 576 218 L604 232 Q614 242 612 261 L608 275 L554 287 L547 282 Q546 246 518 239 Q486 230 471 257 Q465 269 464 287 L229 293 Q226 249 200 241 Q169 230 152 256 Q145 267 144 287 L98 283 Q83 280 81 267Z" fill="url(#pearl)" stroke="#566b6e" stroke-width="1.7"/>
+      <path d="M177 215 C212 199 256 158 320 154 C369 149 402 157 452 192 L460 200 Q382 204 291 212 L177 218Z" fill="url(#glass)" stroke="#50666a" stroke-width="1.5"/>
+      <path d="M259 171 L250 211 L244 212 L251 176Z M330 153 L326 207 L317 208 L322 154Z" fill="#33494d"/>
+      <path d="M91 233 Q175 216 283 216 Q393 215 492 203" fill="none" stroke="white" stroke-width="2.3"/>
+      <path d="M285 215 Q278 244 288 258 M435 207 Q450 223 432 245" fill="none" stroke="#9aaba9" stroke-width="1.1"/>
+      <path d="M299 225 L314 224" stroke="#758987" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M86 239 L130 231 L122 236 L84 245Z" fill="#945947"/><path d="M88 241 L123 234" stroke="#ffc99c"/>
+      <path d="M558 228 L596 235 L603 241 L573 237Z" fill="#32494e"/><path d="M568 231 L597 237" stroke="#ddffed" stroke-width="2"/>
+      <path d="M235 277 L250 262 L426 251 L459 249 L450 270 L425 280 L238 287Z" fill="#43565a" stroke="#9baaa7"/>
+      <path d="M259 266 L427 256 L423 270 L252 280Z" fill="#1d353b"/>
+      <path d="M260 266 L424 257 L421 269 L254 279Z" fill="url(#pack)" id="battery-cells"/>
+      <path d="M246 283 L425 273 L451 259" fill="none" stroke="#b9cbc6" stroke-width="1.1"/>
+      <path d="M549 259 L561 246 L601 243 Q610 246 613 252 L608 267 L553 278Z" fill="#35494e" stroke="#849997"/>
+      <path d="M564 254 L592 250 M561 260 L585 257" fill="none" stroke="#7d9391" stroke-width="2.5"/>
+      <circle cx="601" cy="253" r="4" fill="#d7a16a"/><circle cx="599" cy="263" r="4" fill="#8cb7bb"/>
+      <g id="hatch">
+        <path d="M0 0 Q24 -3 49 3 L54 8 L47 11 L6 7Z" fill="url(#shell)" stroke="#5e7375" stroke-width="1.4"/>
+        <path d="M6 2 L46 5" stroke="#fff"/><path d="M6 6 L44 9" stroke="#98aaa7"/>
+      </g>
+    </g>
+    <ellipse id="bot-shadow" cx="716" cy="352" rx="57" ry="7" fill="url(#shadow)"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <g id="legs"></g>
+      <g id="boots"></g>
+      <g id="back-arm"></g>
+      <g id="body">
+        <path d="M-15 -9 L-11 5 Q0 12 12 5 L16 -9Z" fill="#425b60" stroke="#324a4e"/>
+        <rect x="-8" y="-62" width="16" height="21" rx="5" fill="url(#metal)" stroke="#4f6365"/>
+        <path d="M-18 -52 Q-7 -58 13 -54 Q26 -52 27 -40 L22 -12 Q19 -4 8 -2 L-12 -5 Q-19 -6 -21 -19 L-24 -39 Q-25 -47 -18 -52Z" fill="url(#shell)" stroke="#53696a" stroke-width="1.6"/>
+        <path d="M-16 -39 Q-7 -43 5 -39 L5 -26 Q-2 -23 -14 -27Z" fill="#3d5559"/>
+        <path d="M-12 -34 L-2 -34" stroke="#a1ddd1" stroke-width="2"/>
+        <path d="M10 -13 L18 -15 M11 -17 L20 -19" fill="none" stroke="#93a5a1"/>
+        <path d="M-17 -16 L-8 -14" stroke="#dd9c58" stroke-width="3"/>
+        <g id="head">
+          <path d="M11 -29 L17 -44" stroke="#536d70" stroke-width="2.5"/><circle cx="17" cy="-45" r="3.6" fill="#e5a25b" stroke="#8a744f"/>
+          <path d="M-35 -16 Q-33 -33 -13 -35 L12 -34 Q30 -33 35 -17 L35 5 Q33 23 13 27 L-13 26 Q-32 24 -36 11Z" fill="url(#shell)" stroke="#486166" stroke-width="1.7"/>
+          <path d="M-35 -12 Q-28 -19 -8 -18 L16 -16 Q23 -14 23 -6 L21 7 Q18 14 8 15 L-19 14 Q-33 13 -36 6Z" fill="url(#face)" stroke="#344c50" stroke-width="1.2"/>
+          <path d="M-29 -12 Q-16 -17 5 -14" fill="none" stroke="#96aaa9" opacity=".65"/>
+          <g id="eyes" fill="none" stroke="#baffdf" stroke-width="3.5"></g>
+          <ellipse cx="29" cy="-1" rx="6" ry="10" fill="url(#metal)" stroke="#819492"/><path d="M30 -5 L29 3" stroke="#62797a" stroke-width="1.5"/>
+          <path d="M-10 21 L4 22" stroke="#8ea3a2" stroke-width="1.2"/>
+          <g id="smudge" fill="#40494a"><ellipse cx="-17" cy="-21" rx="11" ry="5" transform="rotate(-15 -17 -21)"/><circle cx="-27" cy="-15" r="4"/><circle cx="-6" cy="-26" r="2"/></g>
         </g>
-        <g id="hub"><circle r="8" fill="#515a5d" stroke="#aeb4b4"/><circle r="3" fill="#ced2d1"/></g>
-        <pattern id="cells" x="300" y="211" width="14" height="24" patternUnits="userSpaceOnUse">
-          <rect x=".7" y="1" width="12" height="21" rx="1.8" fill="url(#copper)"/>
-          <path d="M3 5 H10 M3 18 H10" stroke="#844a28" opacity=".55" stroke-width=".8"/>
-          <path d="M3 3 H10" stroke="#ffdeb1"/>
-        </pattern>
-        <path id="conduit" d="M501 221 H523 Q529 221 532 215 L543 195 Q546 190 553 190 H570"/>
-      </defs>
-      <ellipse cx="439" cy="281" rx="377" ry="11" fill="url(#shade)"/>
-      <g mask="url(#road-window)" fill="none" stroke="#b7bebd" stroke-width="1">
-        <path class="road" d="M0 284 H1040" stroke-dasharray="29 6 2 63"/>
       </g>
-      <g transform="translate(210 231)"><use href="#wheel-back"/><g class="rim"><use href="#blade-set"/></g><use href="#hub"/></g>
-      <g transform="translate(671 231)"><use href="#wheel-back"/><g class="rim"><use href="#blade-set"/></g><use href="#hub"/></g>
-      <use href="#body" fill="url(#paint)" stroke="#60696b" stroke-width="1.7" stroke-linejoin="round"/>
-      <g clip-path="url(#silhouette)">
-        <path d="M56 183 C192 151 251 162 344 167 C477 175 584 144 690 154 Q754 162 794 177" fill="none" stroke="#fbfcfa" stroke-width="3"/>
-        <path d="M73 229 Q97 222 152 224 M263 236 Q421 244 617 220 M725 225 L816 213 L815 242 L65 252Z" fill="#535d60" opacity=".72"/>
-        <path d="M275 237 Q440 239 595 224" fill="none" stroke="#fafafa" stroke-width="1.5"/>
-        <path d="M323 145 Q308 168 310 196 Q311 212 318 221 Q405 228 508 215 Q529 192 531 148" fill="none" stroke="#858f90" stroke-width="1"/>
-        <path d="M322 161 L343 160" stroke="#677174" stroke-width="3" stroke-linecap="round"/>
-        <path d="M63 168 L132 159 L114 166 L64 176Z" fill="#673f36"/>
-        <path d="M68 170 L122 162" fill="none" stroke="#e68462" stroke-width="2"/>
-        <path d="M731 162 Q770 164 797 181 L773 181 Q751 173 731 162Z" fill="#47565b"/>
-        <path d="M747 167 L785 177" fill="none" stroke="#f9fdfb" stroke-width="2.5"/>
-        <path d="M776 212 L812 204 L809 216 L774 222Z" fill="#414b4d"/>
-      </g>
-      <path d="M204 145 C254 114 303 86 368 84 C451 80 489 95 550 137 Q554 141 547 142 L210 148 Q198 148 204 145Z" fill="url(#glass)" stroke="#485255" stroke-width="2"/>
-      <path d="M300 103 L288 146 L280 146 L291 107Z M372 84 L366 145 L355 145 L363 85Z" fill="#374247"/>
-      <path d="M214 146 L544 140" fill="none" stroke="#dce1df" stroke-width="1.8"/>
-      <path d="M511 146 L518 134 Q521 131 532 132 L539 136 Q540 141 534 142 L524 143 L521 148Z" fill="url(#paint)" stroke="#677274" stroke-width="1.2"/>
-      <g class="internals">
-        <path d="M285 206 Q287 201 298 201 H506 Q517 201 521 194 L530 181 Q534 174 545 174 H582 Q603 174 608 189 Q612 203 600 221 L589 232 Q584 237 575 237 H299 Q286 237 285 230Z" fill="#464f51" stroke="#aeb7b5" stroke-width="1.3"/>
-        <path d="M291 209 H506 M297 233 H517" fill="none" stroke="#87908e" stroke-width=".9"/>
-        <rect x="296" y="208" width="210" height="25" rx="4" fill="#232c30" stroke="#9ca49f"/>
-        <rect x="300" y="211" width="197" height="21" rx="2" fill="url(#cells)"/>
-        <use href="#conduit" fill="none" stroke="#242c2e" stroke-width="8"/>
-        <use href="#conduit" fill="none" stroke="#d58242" stroke-width="4"/>
-        <use href="#conduit" class="flow" fill="none" stroke="#ffe5ab" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M593 205 L624 222 L661 231" fill="none" stroke="#6d7677" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M594 203 L624 220 L660 229" fill="none" stroke="#cad0cc" stroke-width="1.2"/>
-        <g transform="translate(579 196)">
-          <circle r="20" fill="#303a3d" stroke="#b0bab7" stroke-width="1.5"/>
-          <circle r="14.5" fill="none" stroke="#e8a35f" stroke-width="5" stroke-dasharray="5.2 2.4"/>
-          <g class="rotor"><circle r="9" fill="#a9b3af"/><path d="M-6 -3 L0 -7 L6 -3 L5 4 L0 7 L-6 3Z" fill="#596669"/><path d="M0 -7 V0 L5 4" fill="none" stroke="#dbe0da"/></g>
-        </g>
-      </g>
-    </svg>
-  </main>
+      <path id="wire-a" fill="none" stroke="#bb7948" stroke-width="3.5"/>
+      <path id="wire-b" fill="none" stroke="#508c95" stroke-width="3.5"/>
+      <g id="plug-a"></g><g id="plug-b"></g>
+      <g id="front-arm"></g>
+      <g id="cloth" opacity="0"><path d="M-16 -4 L1 -10 L16 -2 L12 13 L4 10 L-5 14 L-11 9Z" fill="#b1d7ce" stroke="#608c86"/><path d="M-9 0 L4 6 L9 3 M-1 9 L-5 5" fill="none" stroke="#81b3aa"/></g>
+    </g>
+    <g id="smoke" fill="#77898b"></g><g id="sparks"></g>
+  </svg>
+  <figcaption>Aditya is constructing something.</figcaption>
+ </figure>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const ns = 'http://www.w3.org/2000/svg';
+  function element(tag, attrs, parent) {
+    const item = document.createElementNS(ns, tag);
+    for (const [name, value] of Object.entries(attrs)) item.setAttribute(name, value);
+    parent.append(item);
+    return item;
+  }
+  function set(node, attrs) {
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  }
+  const clip = n => Math.min(1, Math.max(0, n));
+  const ease = n => { const v = clip(n); return v*v*(3-2*v); };
+  const mix = (a,b,t) => a+(b-a)*t;
+  const interval = (t,a,b,c,d) => ease((t-a)/(b-a)) * (1-ease((t-c)/(d-c)));
+  const move = (node,x,y,angle=0) => node.setAttribute('transform', 'translate('+x+' '+y+') rotate('+angle+')');
+  const nodes = Object.fromEntries([...document.querySelectorAll('[id]')].map(node => [node.id,node]));
+  const point = (x,y) => ({x,y});
+  function rotatePoint(origin,x,y,angle) {
+    const r=angle*Math.PI/180;
+    return point(origin.x+x*Math.cos(r)-y*Math.sin(r), origin.y+x*Math.sin(r)+y*Math.cos(r));
+  }
+
+  // Key poses are in workshop coordinates. The connectors, wrists and reaction effects
+  // share the same contact point, so the story stays aligned at any viewport size.
+  // time, hip x/y, torso lean, head tilt, near wrist x/y, far wrist x/y.
+  const survey = [716,300,-4,-9,672,263,688,278];
+  const reach = [691,303,-10,-8,632,256,640,280];
+  const touch = [688,303,-10,-12,642,261,642,261];
+  const poses = [
+    [0,...survey],[1.8,714,298,-5,4,670,259,688,277],
+    [4.6,686,301,-12,-11,618,229,648,270],[6.5,683,301,-10,-7,611,233,644,269],
+    [9,...reach],[10.5,...reach],[12.1,690,301,-9,2,637,253,642,273],
+    [13.9,...touch],[14,...touch],[14.43,729,288,15,18,694,222,680,245],
+    [15.3,724,302,8,12,686,231,691,258],[17,714,304,3,-4,688,234,685,274],
+    [18.7,713,301,-5,-11,690,247,681,275],[21.2,690,298,-10,-12,627,248,643,273],
+    [22.8,672,302,-13,-12,608,252,630,269],[28.1,672,302,-13,-12,608,252,630,269],
+    [30.3,696,300,-6,-2,654,248,657,279],[32.7,...reach],
+    [34.7,697,299,0,7,637,247,645,278],[36.1,694,300,-3,-7,632,254,645,273],
+    [38.8,...touch],[39,...touch],[39.65,767,292,28,23,717,206,742,227],
+    [40.35,774,325,22,15,736,272,748,298],[42.6,772,324,17,19,739,286,747,299],
+    [44.1,751,307,5,11,731,294,723,276],[45.3,739,305,2,6,725,214,710,273],
+    [49.5,739,305,2,6,725,214,710,273],[51.1,729,301,-5,-8,692,268,702,281],
+    [53.2,710,324,-18,-5,657,331,677,318],[54.1,705,319,-16,-5,657,331,677,318],
+    [56.5,658,302,-15,-10,596,231,621,250],[57.4,659,301,-13,-9,596,231,621,250],
+    [59.4,...survey],[60,...survey]
+  ];
+  function poseAt(t) {
+    const end = poses.findIndex(p => p[0]>t);
+    if (end<1) return survey.slice();
+    const a=poses[end-1], b=poses[end], p=ease((t-a[0])/(b[0]-a[0]));
+    return a.slice(1).map((v,i)=>mix(v,b[i+1],p));
+  }
+  function makeLimb(group, isArm, far) {
+    const color = far ? '#acbcba' : 'url(#shell)';
+    const stroke = (width, paint) => element('path',{fill:'none',stroke:paint,'stroke-width':width},group);
+    const frame = stroke(isArm?10:13,'#485e61');
+    const upper = stroke(isArm?12:14,color);
+    const lower = stroke(isArm?9:12,far?'#b2c3bf':'url(#metal)');
+    const joint = element('circle',{r:isArm?5:6,fill:'#718886',stroke:'#40585b'},group);
+    const pin = element('circle',{r:2,fill:'#e5eae1'},group);
+    const hand = isArm && element('use',{href:'#grip'},group);
+    return (a,b,length1,length2,bend) => {
+      const dx=b.x-a.x,dy=b.y-a.y,d=Math.max(.1,Math.hypot(dx,dy));
+      const reach=Math.min(length1+length2-.01,d);
+      const along=(length1*length1-length2*length2+reach*reach)/(2*reach);
+      const height=Math.sqrt(Math.max(0,length1*length1-along*along))*bend;
+      const j=point(a.x+(along*dx-height*dy)/d,a.y+(along*dy+height*dx)/d);
+      frame.setAttribute('d','M'+a.x+' '+a.y+' L'+j.x+' '+j.y+' '+b.x+' '+b.y);
+      const inset = (node,p,q) => node.setAttribute('d','M'+mix(p.x,q.x,.13)+' '+mix(p.y,q.y,.13)+' L'+mix(p.x,q.x,.80)+' '+mix(p.y,q.y,.80));
+      inset(upper,a,j); inset(lower,j,b);
+      for (const node of [joint,pin]) set(node,{cx:j.x,cy:j.y});
+      if(hand) move(hand,b.x,b.y,Math.atan2(j.y-b.y,j.x-b.x)*180/Math.PI);
+    };
+  }
+  const nearArm=makeLimb(nodes['front-arm'],true,false), farArm=makeLimb(nodes['back-arm'],true,true);
+  const legs=[makeLimb(nodes.legs,false,true),makeLimb(nodes.legs,false,false)];
+  const feet=legs.map((_,i)=>element('path',{d:'M-19 -1 Q-17 -7 -5 -8 L6 -8 Q11 -7 12 -1 L12 3 Q-4 6 -20 3Z',
+    fill:i?'url(#shell)':'#b2c1bd',stroke:'#526b6d','stroke-width':1.5},nodes.boots));
+  const eyeLines=[0,1].map(()=>element('path',{},nodes.eyes));
+  const plugs=['a','b'].map((id,i)=>{
+    const group=nodes['plug-'+id];
+    element('rect',{x:-5,y:-3,width:10,height:6,rx:2,fill:i?'#45686e':'#95653c'},group);
+    element('path',{d:'M4 0 H9',stroke:'#9d8f6e','stroke-width':2.7},group);
+    return group;
+  });
+  const glow=element('circle',{fill:'url(#flare)'},nodes.sparks);
+  const arc=element('path',{fill:'none',stroke:'#f2ad54','stroke-width':2.2,'stroke-linecap':'round'},nodes.sparks);
+  const particles=Array.from({length:27},()=>element('path',{'stroke-linecap':'round'},nodes.sparks));
+  const smoke=Array.from({length:6},()=>element('ellipse',{},nodes.smoke));
+  function spark(t,start,big) {
+    const age=t-start, life=big?1.4:.8, active=age>=0 && age<life;
+    nodes.sparks.style.opacity=active?'1':'0';
+    if (!active) return;
+    const decay=1-age/life;
+    set(glow,{cx:634,cy:260,r:(big?57:27)*decay,opacity:decay*.85});
+    set(arc,{d:'M620 263 l7 -7 3 4 3 -10 6 12 5 -4 5 3',opacity:Math.max(0,1-age/.26)});
+    particles.forEach((p,i)=>{
+      const theta=i*2.39996, speed=(big?103:57)*(.42+(i%7)/9);
+      const vx=Math.cos(theta)*speed, vy=Math.sin(theta)*speed-23;
+      const x=634+vx*age,y=260+vy*age+38*age*age;
+      set(p,{d:'M'+x+' '+y+' l'+vx*.065*decay+' '+(vy+76*age)*.065*decay,
+        stroke:i%3?'#e29c56':'#ffd683','stroke-width':i%4?1.7:2.9,opacity:(!big&&i>10)?0:decay});
+    });
+  }
+  function paint(t) {
+    let [x,y,lean,tilt,hx,hy,bx,by]=poseAt(t);
+    const idle=Math.sin(t*Math.PI*.8);
+    const powerLoss=interval(t,39,39.2,56.45,57.5);
+    nodes['battery-cells'].style.opacity=1-.88*powerLoss;
+    y+=idle*1.1;
+    const fixing=interval(t,22.5,23,27.6,28.3);
+    hx+=Math.sin(t*6)*4*fixing; hy+=Math.cos(t*6)*3*fixing;
+    const wiping=interval(t,44.8,45.5,49.2,50);
+    hx+=Math.sin((t-45)*5.5)*14*wiping; hy+=Math.cos((t-45)*5.5)*3*wiping;
+    const hips=point(x,y);
+    move(nodes.body,x,y,lean);
+    move(nodes.head,-3,-83,tilt+Math.sin(t*Math.PI*.4)*1.7);
+    const dazed=interval(t,13.98,14.14,15.7,16.6)+interval(t,38.99,39.13,43,44);
+    const blink=Math.pow(Math.max(0,Math.cos((t-3)*Math.PI*.5)),90);
+    eyeLines.forEach((p,i)=>{
+      const ex=-23+i*19;
+      const d=dazed>.45?'M'+ex+' -5 l5 6 -5 4':'M'+ex+' '+(-4+blink*4)+' q2 -1 3 0 l0 '+((1-blink)*5);
+      p.setAttribute('d',d);
+    });
+    const soot=.46*interval(t,14,14.3,45,47.5)+.46*interval(t,39,39.3,47,49.8);
+    nodes.smudge.style.opacity=soot;
+    const hop=interval(t,39.08,39.5,39.62,40.2)*12;
+    legs.forEach((leg,i)=>{
+      const stride=interval(t,51,52,57.4,59)*Math.sin((t-51)*Math.PI*1.5+i*Math.PI);
+      const foot=point(x+(i?17:-18)+stride*6,349-hop-Math.max(0,stride)*5);
+      leg(rotatePoint(hips,i?11:-10,1,lean),point(foot.x,foot.y-4),27,29,1);
+      move(feet[i],foot.x,foot.y);
+    });
+    nodes['bot-shadow'].setAttribute('cx',x);
+    farArm(rotatePoint(hips,-17,-42,lean),point(bx,by),41,43,-1);
+    nearArm(rotatePoint(hips,19,-42,lean),point(hx,hy),46,48,-1);
+    const gripped=interval(t,8,9,14,14.62)+interval(t,31.9,32.7,39,39.75);
+    const loose=Math.sin(t*Math.PI*.8)*1.3;
+    const ends=[point(mix(621,hx-8,gripped),mix(254+loose,hy-1,gripped)),
+      point(mix(626,bx-8,gripped),mix(276-loose,by+1,gripped))];
+    ends.forEach((p,i)=>{
+      const id=i?'b':'a', anchor=i?263:253;
+      nodes['wire-'+id].setAttribute('d','M600 '+anchor+' C606 '+(anchor+13)+' '+(p.x-9)+' '+(p.y+16)+' '+p.x+' '+p.y);
+      move(plugs[i],p.x,p.y,mix(i?-92:78,i?-10:10,gripped));
+    });
+    // The cover tumbles down, then travels with the mechanic's hand back to its hinge.
+    let px=554,py=248,angle=-23;
+    if(t>=39 && t<54.1) {
+      const f=clip((t-39)/1.35);
+      px=mix(554,643,f); py=mix(248,335,f)-Math.sin(Math.PI*f)*57;
+      angle=mix(-23,346,ease(f));
+    } else if(t>=54.1 && t<56.5) {
+      const f=ease((t-54.1)/2.4);
+      px=mix(643,554,f);py=mix(335,248,f);angle=mix(346,337,f);
+    } else {
+      angle+=6*interval(t,3.8,5,5.8,7);
+    }
+    move(nodes.hatch,px,py,angle);
+    move(nodes.cloth,hx-8,hy+1,-14+Math.sin(t*5.5)*8*wiping);
+    nodes.cloth.style.opacity=interval(t,44,44.8,49.8,50.8);
+    const blast=t>=39?39:14;
+    spark(t,blast,blast===39);
+    const smokeAge=t-blast, smokeLife=blast===39?5.1:2.5;
+    smoke.forEach((p,i)=>{
+      const age=smokeAge-i*.18, f=clip(age/smokeLife);
+      set(p,{cx:636+Math.sin(i*3+f*4)*11+f*21,cy:254-f*(blast===39?91:53),
+        rx:3+f*10,ry:2+f*7,opacity:age>0 && f<1?Math.sin(f*Math.PI)*.19:0});
+    });
+  }
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0, elapsed=0, previous=null;
+  function animate(now) {
+    if(previous!==null) elapsed=(elapsed+(now-previous)/1000)%60;
+    previous=now;
+    paint(elapsed);
+    frame=requestAnimationFrame(animate);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous=null;
+    paint(motion.matches?10:elapsed);
+    if(!motion.matches && !document.hidden) frame=requestAnimationFrame(animate);
+  }
+  motion.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+</script>
 </body>
 </html>

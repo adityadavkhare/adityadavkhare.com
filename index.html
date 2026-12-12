@@ -1,10 +1,60 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171f22"><title>Aditya’s workshop</title>
-<link rel="stylesheet" href="workshop/workshop.css">
-<script defer src="workshop/three.min.js"></script><script defer src="workshop/studio.js"></script><script defer src="workshop/bench.js"></script><script defer src="workshop/mechanic.js"></script><script defer src="workshop/story.js"></script>
-</head><body><main>
-<header><span class="mark" aria-hidden="true">⌁</span><span>Aditya’s workshop</span></header>
-<section id="stage" aria-label="Interactive miniature motor workshop"><img id="poster" alt="A cream-coloured mechanic robot beside a workbench full of tools and an exposed electric motor." src="workshop/workshop.webp"><canvas id="view" aria-label="A robot repairs a spinning electric motor, touches two loose wires, gets knocked back, then cleans up and tries again."></canvas></section>
-<footer><h1>Something’s cooking<span>.</span></h1></footer></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aditya Davkhare | Automotive Product & Mobility</title>
+<style>
+:root{color-scheme:light;--ink:#102421;--paper:#f4f7f4;--forest:#123b32;--line:#cfdad3;--accent:#dbf58a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #658122;outline-offset:4px}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:20px}nav div{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.hero{background:var(--forest);color:white;padding:clamp(45px,8vw,110px) 0}.grid{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:clamp(25px,6vw,85px)}.label{font-size:.86rem;letter-spacing:.14em;text-transform:uppercase;font-weight:650}.hero .label{color:var(--accent)}h1,h2,h3,p{margin:0 0 16px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(3rem,7.5vw,6.7rem)}h2{font-size:clamp(2.3rem,5vw,4rem)}h3{font-size:1.25rem}.hero p{max-width:52ch}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.button{display:inline-block;padding:10px 17px;border:1px solid currentColor;border-radius:5px;text-decoration:none;cursor:pointer;background:transparent;color:inherit}.primary{background:var(--accent);color:var(--ink);border-color:var(--accent)}.instrument{border:1px solid #63847a;padding:clamp(20px,4vw,42px);background:#0b2b25;border-radius:16px}.instrument dl{display:grid;gap:14px;margin:0}.instrument dl div{border-top:1px solid #63847a;padding-top:12px}.instrument dt{color:var(--accent);font-weight:650}.instrument dd{margin:0;color:#ebf4ee}.section{padding:clamp(42px,7vw,86px) 0;border-bottom:1px solid var(--line)}.research{align-items:start}.panel{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,4vw,34px);background:white}.panel label{display:block;margin:14px 0}.panel label span{display:block;font-weight:650}.panel input{width:100%;padding:8px;border:1px solid #85968b;border-radius:4px;margin-top:4px}.result{margin-top:20px;padding:12px 14px;background:#e8f1e9;border-radius:5px}.result output{display:block;font-size:1.55rem;font-weight:700}.muted{color:#455b50}.section ul{padding-left:23px}.resume-grid{align-items:start}.resume p{margin-bottom:8px}.notes{max-width:720px}.notes details{padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}.notes p{margin-top:10px}footer{background:var(--forest);color:white}@media(max-width:720px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}}@media print{body{background:white;color:black}body>*:not(main),main>*:not(#resume),#resume button,#resume .label{display:none!important}#resume{padding:0}.resume-grid{display:block}.wrap{width:100%}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><nav aria-label="Main navigation"><a href="#"><strong>Aditya Davkhare</strong></a><div><a href="#research">Research</a><a href="#projects">Projects</a><a href="#notes">Blog</a><a href="#resume">Résumé</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap grid"><div>
+<p class="label">Automotive product · Mobility research</p>
+<h1>Aditya<br>Davkhare</h1>
+<p>Three years in automotive R&amp;D at Tata Technologies, including instrument cluster ownership. I bring a product development perspective to questions about vehicle features, pricing, and delivery.</p>
+<div class="actions"><a class="button primary" href="#research">Explore my research</a><a class="button" href="#resume">View résumé</a></div>
+</div><div class="instrument"><p class="label">From requirements to vehicle integration</p><dl><div><dt>Product</dt><dd>Instrument cluster and driver interfaces</dd></div><div><dt>Delivery</dt><dd>Coordination across software, validation, and vehicle teams</dd></div><div><dt>Market research</dt><dd>Vehicle trims, feature adoption, and unit economics</dd></div></dl></div></div></section>
+<section id="research" class="section"><div class="wrap grid research"><div>
+<p class="label">Market research</p><h2>Which SUV trim should get a digital cluster?</h2>
+<p>For a mid trim, the business case depends on how many vehicles can recover the development cost and how much the automaker retains on each one.</p>
+<p>The proposed study compares feature availability across Indian compact SUV trims using public manufacturer brochures and price lists. The calculator uses illustrative inputs. Actual costs, pricing, and buyer demand would need separate evidence.</p>
+</div><form class="panel" id="calculator"><h3>Test the break-even volume</h3>
+<label><span>One-time development cost (₹)</span><input id="fixed" type="number" min="0" step="1" value="2500000" required></label>
+<label><span>Added cost per vehicle (₹)</span><input id="cost" type="number" min="0" step="1" value="4500" required></label>
+<label><span>Net price increase retained per vehicle (₹)</span><input id="price" type="number" min="0" step="1" value="6500" required></label>
+<div class="result"><span>Vehicles to break even</span><output id="volume" for="fixed cost price" aria-live="polite"></output></div></form></div></section>
+<section id="projects" class="section"><div class="wrap grid"><div><p class="label">Selected experience</p><h2>Instrument cluster delivery</h2><p>Component owner at Tata Technologies.</p></div><div><p>I worked across requirements, development, validation, and vehicle integration. I coordinated with software, testing, and vehicle teams to diagnose integration issues and support delivery.</p><p class="muted">Tools used included Figma, Qt, and Vector CANoe.</p></div></div></section>
+<section id="notes" class="section"><div class="wrap notes"><h2>Blog</h2><details open><summary>What a trim price can tell you about a feature</summary><p>Brochures can show where a digital cluster first appears in a model range. The difference in price between those trims also reflects other changes, from upholstery to safety equipment. I use those comparisons to understand feature placement, then test the economics with explicitly stated assumptions.</p><p>For a stronger demand estimate, look for evidence that isolates the feature, such as a stand-alone option price or a study that measures customer choice.</p></details></div></section>
+<section id="resume" class="section resume"><div class="wrap grid resume-grid"><div><p class="label">Résumé</p><h2>Aditya Davkhare</h2><p>Automotive product development · Pune, India</p><div class="actions"><button class="button" id="print-resume" type="button">Print or save résumé as PDF</button></div></div><div>
+<h3>Tata Technologies</h3><p><strong>Engineer, Development</strong> · Aug 2023 to Nov 2025</p><p><strong>Diploma Engineer Trainee</strong> · Aug 2022 to Aug 2023</p>
+<ul><li>Owned instrument cluster feature development and coordinated validation and vehicle integration.</li><li>Translated requirements into interface designs and supported issue diagnosis across teams.</li></ul>
+<h3>Education</h3><p>BE, Electronics and Telecommunication Engineering · 2023 to 2026</p><p>Diploma, Electrical Engineering · Government Polytechnic Pune · 2019 to 2022</p></div></div></section>
+</main>
+<footer><div class="wrap"><strong>Aditya Davkhare</strong><a href="https://www.linkedin.com/in/adityadavkhare/">LinkedIn</a></div></footer>
+<script>
+const calculator = document.querySelector('#calculator');
+const fields = ['fixed', 'cost', 'price'].map((id) => document.getElementById(id));
+const output = document.querySelector('#volume');
+const numberFormat = new Intl.NumberFormat('en-IN');
+function calculate() {
+  if (fields.some((field) => !field.validity.valid)) {
+    output.textContent = 'Enter a whole amount of ₹0 or more in each field.';
+    return;
+  }
+  const [fixed, cost, price] = fields.map((field) => field.valueAsNumber);
+  const margin = price - cost;
+  output.textContent = margin > 0
+    ? numberFormat.format(Math.ceil(fixed / margin))
+    : 'No break-even at these inputs';
+}
+calculator.addEventListener('submit', (event) => event.preventDefault());
+calculator.addEventListener('input', calculate);
+document.querySelector('#print-resume').addEventListener('click', () => window.print());
+calculate();
+</script>
+</body>
+</html>

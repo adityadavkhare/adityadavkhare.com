@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>MBA study resources · Aditya Davkhare</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.45 "Inter", "Segoe UI", sans-serif;
+      color: #203834;
+      background: #f8f8f2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .desk { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+    header {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 4vw, 3.5rem);
+      padding: .45rem clamp(.8rem, 3vw, 2.5rem) 0;
+      border-bottom: 1px solid #c5d4c9;
+    }
+    .name { display: flex; align-items: baseline; gap: .6rem; white-space: nowrap; }
+    .name a { color: #48615a; font-size: .92rem; text-decoration: none; }
+    .name span { color: #83958a; }
+    h1 { margin: 0; font: normal 1.5rem Georgia, serif; letter-spacing: -.04em; }
+    #tabs { display: flex; gap: .3rem; align-self: stretch; align-items: stretch; overflow-x: auto; min-width: 0; }
+    #tabs button {
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: .65rem .9rem;
+      color: #4c635c;
+      font: 600 .96rem/1.35 "Inter", "Segoe UI", sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    #tabs button[aria-selected="true"] { color: #114f40; background: #e7eee2; border-bottom-color: #22654d; }
+    a:hover, #tabs button:hover { color: #11563e; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #a4541d; outline-offset: -2px; }
+    #full { margin-left: auto; padding: .5rem 0; color: #245746; font-size: .85rem; white-space: nowrap; text-underline-offset: .2em; }
+    main { min-height: 0; }
+    .panel, iframe { display: block; width: 100%; height: 100%; border: 0; }
+    [hidden] { display: none !important; }
+    .notice { margin: 1.25rem; }
+    .notice a { color: #195f4b; }
+    @media (max-width: 580px) {
+      header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .6rem; }
+      #tabs { grid-row: 2; grid-column: 1 / -1; }
+      #full { grid-column: 2; grid-row: 1; }
+      #tabs button { padding: .48rem .82rem; min-height: 40px; }
+    }
+  </style>
+  <script defer src="/MBA/tabs.js"></script>
+</head>
+<body>
+  <div class="desk">
+    <header>
+      <div class="name"><a href="/">Aditya Davkhare</a><span aria-hidden="true">/</span><h1>MBA</h1></div>
+      <div id="tabs" role="tablist" aria-label="Study resources"></div>
+      <a id="full" hidden>Open full page <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="reader" aria-label="Study material">
+      <p id="notice" class="notice">Study resources: <a href="/grammer/">Grammar</a> · <a href="/MBA/xat-dm/">XAT DM</a></p>
+    </main>
+  </div>
+</body>
+</html>
